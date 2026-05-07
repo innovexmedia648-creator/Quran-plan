@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🌸 حافظة القرآن Pro</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حافظة Pro 🌸">
+<meta name="theme-color" content="#4a2040">
+<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20Pro%22%2C%22short_name%22%3A%22%D8%AD%D8%A7%D9%81%D8%B8%D8%A9%20Pro%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fdf8f0%22%2C%22theme_color%22%3A%22%234a2040%22%7D">
+<link rel="apple-touch-icon" id="apple-icon" href="">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rose:#c8748a; --rose-light:#e8a0b4; --rose-pale:#fce8ef;
+  --gold:#c9a96e; --gold-light:#e8d5a3; --cream:#fdf8f0;
+  --green:#7aab8a; --green-light:#b8d8c2;
+  --purple:#9b7eb8; --purple-light:#d4c0e8;
+  --dark:#2d1b2e; --text-dark:#3d2c35; --text-mid:#6b4e5a; --text-light:#a07890;
+  --shadow:rgba(200,116,138,0.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Tajawal',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;padding-bottom:calc(70px + env(safe-area-inset-bottom));}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#fff;border-top:1px solid rgba(200,116,138,0.15);
+  display:flex;z-index:1000;
+  padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -4px 20px rgba(45,27,46,0.08);
+}
+.nav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:10px 4px 8px;cursor:pointer;transition:all 0.2s;
+  border:none;background:none;font-family:'Tajawal',sans-serif;
+}
+.nav-item .nav-icon{font-size:1.4rem;margin-bottom:3px;transition:transform 0.2s;}
+.nav-item .nav-label{font-size:0.65rem;color:var(--text-light);font-weight:600;}
+.nav-item.active .nav-label{color:var(--rose);}
+.nav-item.active .nav-icon{transform:scale(1.15);}
+
+/* ===== PAGES ===== */
+.page{display:none;animation:fadeIn 0.3s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(135deg,#2d1b2e 0%,#4a2040 40%,#6b3560 70%,#8b4a7a 100%);
+  padding:50px 20px 40px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 30%,rgba(200,116,138,0.25) 0%,transparent 40%),
+  radial-gradient(circle at 80% 70%,rgba(201,169,110,0.2) 0%,transparent 40%);}
+.hero-float{position:absolute;inset:0;pointer-events:none;}
+.hero-float span{position:absolute;animation:float 4s ease-in-out infinite;opacity:0.6;}
+.hero-float span:nth-child(1){top:10%;left:8%;font-size:2rem;animation-delay:0s;}
+.hero-float span:nth-child(2){top:15%;right:10%;font-size:1.6rem;animation-delay:0.8s;}
+.hero-float span:nth-child(3){bottom:20%;left:12%;font-size:1.8rem;animation-delay:1.6s;}
+.hero-float span:nth-child(4){bottom:15%;right:8%;font-size:1.4rem;animation-delay:2.4s;}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+.hero-content{position:relative;z-index:1;}
+.pro-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--gold),#f0d080);
+  color:#3d2000;padding:5px 16px;border-radius:50px;
+  font-size:0.8rem;font-weight:800;margin-bottom:14px;letter-spacing:1px;
+}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(1.8rem,5vw,2.8rem);color:#fff;line-height:1.4;margin-bottom:6px;}
+.hero h1 span{color:#e8d5a3;}
+.hero-sub{font-size:0.9rem;color:rgba(255,255,255,0.75);margin-bottom:20px;}
+.hero-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.stat-chip{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);padding:6px 14px;border-radius:50px;color:#fff;font-size:0.8rem;}
+
+/* ===== CARDS ===== */
+.container{max-width:900px;margin:0 auto;padding:0 14px 20px;}
+.card{background:#fff;border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 4px 24px var(--shadow);border:1px solid rgba(200,116,138,0.1);}
+.card-title{font-family:'Amiri',serif;font-size:1.35rem;color:var(--text-dark);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+
+/* ===== PROGRESS ===== */
+.counter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+.counter-box{flex:1;min-width:90px;background:linear-gradient(135deg,var(--rose-pale),#fff);border:2px solid var(--rose-light);border-radius:16px;padding:14px 10px;text-align:center;}
+.counter-num{font-family:'Amiri',serif;font-size:2rem;color:var(--rose);line-height:1;}
+.counter-lbl{font-size:0.7rem;color:var(--text-light);margin-top:3px;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;}
+.btn{padding:10px 20px;border:none;border-radius:50px;font-family:'Tajawal',sans-serif;font-size:0.88rem;cursor:pointer;transition:all 0.2s;font-weight:700;}
+.btn-rose{background:linear-gradient(135deg,var(--rose),var(--purple));color:#fff;}
+.btn-rose:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(200,116,138,0.4);}
+.btn-outline{background:#fff;border:2px solid var(--rose-light);color:var(--rose);}
+.btn-outline:hover{background:var(--rose-pale);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#e8c060);color:#3d2000;}
+.progress-bar-outer{height:16px;background:var(--rose-pale);border-radius:50px;overflow:hidden;margin-top:10px;}
+.progress-bar-inner{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--rose),var(--purple));transition:width 0.8s ease;position:relative;}
+.progress-bar-inner::after{content:'';position:absolute;top:2px;left:4px;right:4px;height:40%;background:rgba(255,255,255,0.3);border-radius:50px;}
+.progress-labels{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-mid);margin-bottom:6px;}
+
+/* ===== STREAK ===== */
+.streak-row{display:flex;gap:12px;margin-top:14px;}
+.streak-box{flex:1;border-radius:16px;padding:14px;text-align:center;border:2px solid;}
+.streak-box.fire{background:linear-gradient(135deg,rgba(255,140,60,0.1),rgba(255,200,60,0.1));border-color:#f0a060;}
+.streak-box.total{background:linear-gradient(135deg,var(--rose-pale),#fff);border-color:var(--rose-light);}
+.streak-box.best{background:linear-gradient(135deg,rgba(155,126,184,0.1),#fff);border-color:var(--purple-light);}
+.streak-num{font-family:'Amiri',serif;font-size:1.8rem;font-weight:700;}
+.streak-box.fire .streak-num{color:#e07030;}
+.streak-box.total .streak-num{color:var(--rose);}
+.streak-box.best .streak-num{color:var(--purple);}
+.streak-lbl{font-size:0.72rem;color:var(--text-light);margin-top:2px;}
+
+/* ===== REMINDERS ===== */
+.reminder-list{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.reminder-item{
+  display:flex;align-items:center;gap:12px;
+  background:var(--rose-pale);border-radius:14px;padding:14px;
+  border:1px solid rgba(200,116,138,0.15);
+}
+.reminder-icon{font-size:1.5rem;flex-shrink:0;}
+.reminder-info{flex:1;}
+.reminder-title{font-weight:700;font-size:0.9rem;color:var(--text-dark);}
+.reminder-time{font-size:0.78rem;color:var(--text-mid);margin-top:2px;}
+.toggle{
+  width:46px;height:26px;background:#ddd;border-radius:50px;
+  position:relative;cursor:pointer;transition:background 0.3s;flex-shrink:0;border:none;
+}
+.toggle.on{background:linear-gradient(135deg,var(--rose),var(--purple));}
+.toggle::after{
+  content:'';position:absolute;top:3px;right:3px;
+  width:20px;height:20px;background:#fff;border-radius:50%;
+  transition:transform 0.3s;box-shadow:0 1px 4px rgba(0,0,0,0.2);
+}
+.toggle.on::after{transform:translateX(-20px);}
+.time-picker{
+  background:none;border:none;font-family:'Tajawal',sans-serif;
+  font-size:0.85rem;color:var(--rose);font-weight:700;cursor:pointer;
+  padding:4px 8px;border-radius:8px;border:1px solid var(--rose-light);
+}
+.add-reminder-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:#fff;border:2px dashed var(--rose-light);border-radius:14px;
+  padding:12px;color:var(--rose);font-family:'Tajawal',sans-serif;
+  font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:4px;
+}
+.add-reminder-btn:hover{background:var(--rose-pale);}
+
+/* ===== STATS ===== */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:4px;}
+.stat-card{border-radius:16px;padding:16px;text-align:center;border:1.5px solid;}
+.stat-card.s1{background:linear-gradient(135deg,var(--rose-pale),#fff);border-color:var(--rose-light);}
+.stat-card.s2{background:linear-gradient(135deg,rgba(155,126,184,0.12),#fff);border-color:var(--purple-light);}
+.stat-card.s3{background:linear-gradient(135deg,rgba(122,171,138,0.12),#fff);border-color:var(--green-light);}
+.stat-card.s4{background:linear-gradient(135deg,rgba(201,169,110,0.12),#fff);border-color:var(--gold-light);}
+.stat-val{font-family:'Amiri',serif;font-size:1.8rem;font-weight:700;}
+.stat-card.s1 .stat-val{color:var(--rose);}
+.stat-card.s2 .stat-val{color:var(--purple);}
+.stat-card.s3 .stat-val{color:var(--green);}
+.stat-card.s4 .stat-val{color:var(--gold);}
+.stat-lbl{font-size:0.75rem;color:var(--text-mid);margin-top:4px;}
+.chart-bar-wrap{margin-top:18px;}
+.chart-title{font-size:0.9rem;font-weight:700;color:var(--text-dark);margin-bottom:10px;}
+.chart-bars{display:flex;align-items:flex-end;gap:6px;height:80px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--rose),var(--purple));min-height:4px;transition:height 0.6s ease;}
+.bar-day{font-size:0.62rem;color:var(--text-light);font-weight:600;}
+.weekly-summary{
+  background:linear-gradient(135deg,var(--rose-pale),rgba(212,192,232,0.2));
+  border-radius:14px;padding:14px;margin-top:14px;
+  display:flex;align-items:center;gap:12px;border:1px solid rgba(200,116,138,0.15);
+}
+.ws-icon{font-size:1.8rem;}
+.ws-text strong{display:block;font-size:0.9rem;color:var(--text-dark);}
+.ws-text span{font-size:0.78rem;color:var(--text-mid);}
+
+/* ===== CHALLENGES ===== */
+.challenge-list{display:flex;flex-direction:column;gap:12px;margin-top:4px;}
+.challenge-card{
+  border-radius:16px;padding:16px;border:1.5px solid;
+  transition:transform 0.2s;position:relative;overflow:hidden;
+}
+.challenge-card:hover{transform:translateY(-2px);}
+.challenge-card.active-c{background:linear-gradient(135deg,var(--rose-pale),#fff);border-color:var(--rose-light);}
+.challenge-card.done-c{background:linear-gradient(135deg,rgba(122,171,138,0.1),#fff);border-color:var(--green-light);}
+.challenge-card.locked-c{background:#f8f8f8;border-color:#e0e0e0;opacity:0.7;}
+.ch-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.ch-icon{font-size:1.6rem;}
+.ch-title{font-weight:700;font-size:0.95rem;color:var(--text-dark);flex:1;}
+.ch-badge{
+  padding:4px 10px;border-radius:50px;font-size:0.72rem;font-weight:700;
+}
+.ch-badge.active-b{background:var(--rose-pale);color:var(--rose);}
+.ch-badge.done-b{background:rgba(122,171,138,0.2);color:var(--green);}
+.ch-badge.locked-b{background:#eee;color:#999;}
+.ch-progress-bar{height:8px;background:rgba(200,116,138,0.15);border-radius:50px;overflow:hidden;margin:8px 0;}
+.ch-progress-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--rose),var(--purple));transition:width 0.6s ease;}
+.ch-meta{font-size:0.75rem;color:var(--text-mid);display:flex;justify-content:space-between;}
+.ch-reward{
+  display:inline-flex;align-items:center;gap:4px;
+  background:linear-gradient(135deg,var(--gold),#f0d080);
+  color:#3d2000;padding:3px 10px;border-radius:50px;font-size:0.72rem;font-weight:700;
+}
+.new-challenge-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,var(--rose),var(--purple));
+  color:#fff;border:none;border-radius:14px;padding:14px;
+  font-family:'Tajawal',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;
+  width:100%;margin-top:4px;transition:all 0.2s;
+}
+.new-challenge-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(200,116,138,0.4);}
+
+/* ===== CERTIFICATE ===== */
+.cert-unlock{text-align:center;padding:20px 0;}
+.cert-progress-info{
+  background:linear-gradient(135deg,var(--rose-pale),rgba(212,192,232,0.2));
+  border-radius:16px;padding:18px;margin-bottom:16px;border:1px solid rgba(200,116,138,0.15);
+}
+.cert-percent{font-family:'Amiri',serif;font-size:2.5rem;color:var(--rose);}
+.cert-msg{font-size:0.85rem;color:var(--text-mid);margin-top:4px;}
+#certificate{
+  width:100%;background:linear-gradient(135deg,#2d1b2e 0%,#4a2040 50%,#6b3560 100%);
+  border-radius:20px;padding:30px 20px;text-align:center;position:relative;overflow:hidden;
+  border:3px solid var(--gold);
+}
+#certificate::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(201,169,110,0.25),transparent 60%),
+  radial-gradient(circle at 50% 100%,rgba(200,116,138,0.2),transparent 60%);
+}
+.cert-content{position:relative;z-index:1;}
+.cert-ornament{font-size:1.4rem;letter-spacing:10px;opacity:0.7;margin-bottom:10px;}
+.cert-title-ar{font-family:'Amiri',serif;font-size:1rem;color:var(--gold-light);margin-bottom:4px;}
+.cert-main-title{font-family:'Amiri',serif;font-size:1.7rem;color:#fff;margin-bottom:16px;text-shadow:0 2px 10px rgba(0,0,0,0.3);}
+.cert-subtitle{font-size:0.8rem;color:rgba(255,255,255,0.7);margin-bottom:14px;}
+.cert-name-box{
+  background:rgba(255,255,255,0.1);border:1px solid rgba(201,169,110,0.4);
+  border-radius:12px;padding:10px 20px;display:inline-block;
+  font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold-light);
+  margin-bottom:14px;min-width:180px;
+}
+.cert-verse{
+  font-family:'Amiri',serif;font-size:0.95rem;color:rgba(255,255,255,0.8);
+  margin-bottom:14px;line-height:1.7;
+}
+.cert-footer{
+  display:flex;justify-content:space-around;
+  font-size:0.72rem;color:rgba(255,255,255,0.6);
+  border-top:1px solid rgba(201,169,110,0.3);padding-top:12px;
+}
+.cert-seal{
+  width:50px;height:50px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#f0d080);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin:0 auto 10px;
+  box-shadow:0 0 20px rgba(201,169,110,0.5);
+}
+.cert-actions{display:flex;gap:10px;margin-top:14px;}
+
+/* ===== PLAN TABS ===== */
+.tabs-wrap{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.tab-btn{padding:7px 14px;border-radius:50px;border:2px solid var(--rose-light);background:#fff;color:var(--text-mid);font-family:'Tajawal',sans-serif;font-size:0.82rem;cursor:pointer;transition:all 0.2s;font-weight:600;}
+.tab-btn.active{background:linear-gradient(135deg,var(--rose),var(--purple));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(200,116,138,0.3);}
+.tab-btn:hover:not(.active){background:var(--rose-pale);}
+.month-header{background:linear-gradient(135deg,var(--rose),var(--purple));border-radius:16px;padding:16px 20px;color:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+.month-title-h{font-family:'Amiri',serif;font-size:1.4rem;}
+.month-pages-h{font-size:0.82rem;opacity:0.85;margin-top:3px;}
+.motivation-pill{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.25);border-radius:12px;padding:8px 14px;font-size:0.82rem;max-width:250px;text-align:center;line-height:1.4;}
+.week-card{background:#fff;border:1px solid rgba(200,116,138,0.12);border-radius:14px;overflow:hidden;margin-bottom:10px;}
+.week-header-h{background:linear-gradient(90deg,var(--rose-pale),rgba(212,192,232,0.25));padding:10px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(200,116,138,0.08);}
+.week-title-h{font-weight:700;font-size:0.92rem;color:var(--text-dark);}
+.week-range-h{font-size:0.75rem;color:var(--rose);font-weight:700;}
+.days-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+.day-cell{padding:10px 4px;border-left:1px solid rgba(200,116,138,0.07);text-align:center;cursor:pointer;transition:all 0.2s;position:relative;}
+.day-cell:first-child{border-left:none;}
+.day-cell:hover{background:var(--rose-pale);}
+.day-name-h{font-size:0.65rem;color:var(--text-light);margin-bottom:4px;font-weight:600;}
+.day-emoji-h{font-size:1rem;margin-bottom:3px;}
+.day-content-h{font-size:0.68rem;color:var(--text-mid);line-height:1.3;}
+.day-review{background:rgba(122,171,138,0.06);}
+.day-review .day-name-h{color:var(--green);}
+.day-review .day-content-h{color:#4a8a5e;}
+.day-cell.done-day{background:rgba(122,171,138,0.1);}
+.day-cell.done-day::before{content:'✓';position:absolute;top:3px;right:3px;width:14px;height:14px;background:var(--green);color:#fff;border-radius:50%;font-size:0.55rem;line-height:14px;text-align:center;}
+
+/* ===== MODALS ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(45,27,46,0.65);z-index:2000;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);}
+.modal-box{background:#fff;border-radius:24px 24px 0 0;padding:28px 22px calc(28px + env(safe-area-inset-bottom));width:100%;max-width:500px;animation:slideUp 0.3s ease;}
+@keyframes slideUp{from{transform:translateY(100px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-title{font-family:'Amiri',serif;font-size:1.3rem;color:var(--text-dark);margin-bottom:6px;}
+.modal-close{position:absolute;top:16px;left:16px;background:var(--rose-pale);border:none;border-radius:50%;width:32px;height:32px;font-size:1rem;cursor:pointer;color:var(--rose);}
+.form-group{margin-bottom:14px;}
+.form-label{display:block;font-size:0.85rem;font-weight:700;color:var(--text-dark);margin-bottom:6px;}
+.form-input{width:100%;padding:12px 16px;border:2px solid var(--rose-light);border-radius:12px;font-family:'Tajawal',sans-serif;font-size:0.9rem;color:var(--text-dark);background:#fff;outline:none;}
+.form-input:focus{border-color:var(--rose);}
+
+/* ===== TOAST ===== */
+.toast{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);
+  background:linear-gradient(135deg,#2d1b2e,#6b3560);
+  color:#fff;padding:12px 22px;border-radius:50px;
+  font-size:0.88rem;font-weight:600;z-index:3000;
+  transition:transform 0.3s ease;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(45,27,46,0.4);
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ===== SETTINGS ===== */
+.settings-section{margin-bottom:20px;}
+.settings-title{font-size:0.8rem;font-weight:800;color:var(--text-light);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;padding-right:4px;}
+.settings-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;background:#fff;border-radius:14px;margin-bottom:8px;
+  border:1px solid rgba(200,116,138,0.1);
+}
+.settings-row-info{display:flex;align-items:center;gap:12px;}
+.settings-row-icon{font-size:1.3rem;}
+.settings-row-label{font-size:0.9rem;font-weight:600;color:var(--text-dark);}
+.settings-row-sub{font-size:0.75rem;color:var(--text-light);}
+
+/* ===== NAME INPUT ===== */
+.name-setup{
+  background:linear-gradient(135deg,var(--rose-pale),rgba(212,192,232,0.2));
+  border-radius:16px;padding:20px;margin-bottom:16px;text-align:center;
+  border:1.5px dashed var(--rose-light);
+}
+.name-setup p{font-size:0.85rem;color:var(--text-mid);margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ تم الحفظ</div>
+
+<!-- ===== PAGE: HOME ===== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-float">
+      <span>📖</span><span>🌸</span><span>📿</span><span>✨</span>
+    </div>
+    <div class="hero-content">
+      <div class="pro-badge">⭐ النسخة الاحترافية PRO</div>
+      <h1>حافظة <span>القرآن</span> 🌸</h1>
+      <p class="hero-sub">رحلتك مع كلام الله — سنتان وأربعة أشهر 💫</p>
+      <div class="hero-stats">
+        <div class="stat-chip" id="hero-streak">🔥 0 يوم متتالي</div>
+        <div class="stat-chip" id="hero-pages">📖 0 / 604</div>
+        <div class="stat-chip" id="hero-percent">✨ 0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Progress -->
+    <div class="card">
+      <div class="card-title">🌸 تقدمي اليوم</div>
+      <div class="counter-row">
+        <div class="counter-box">
+          <div class="counter-num" id="c-done">0</div>
+          <div class="counter-lbl">محفوظة</div>
+        </div>
+        <div class="counter-box" style="border-color:var(--purple-light);background:linear-gradient(135deg,rgba(212,192,232,0.2),#fff)">
+          <div class="counter-num" style="color:var(--purple)" id="c-left">604</div>
+          <div class="counter-lbl">متبقية</div>
+        </div>
+        <div class="counter-box" style="border-color:var(--gold-light);background:linear-gradient(135deg,rgba(232,213,163,0.15),#fff)">
+          <div class="counter-num" style="color:var(--gold)" id="c-pct">0%</div>
+          <div class="counter-lbl">من القرآن</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-rose" onclick="addPage()">+ صفحة 📖</button>
+        <button class="btn btn-outline" onclick="removePage()">− تراجع</button>
+        <button class="btn btn-outline" onclick="setPage()">✏️ رقم محدد</button>
+      </div>
+      <div class="progress-labels" style="margin-top:14px;">
+        <span>🌱 البداية</span>
+        <span id="c-label">0 / 604 صفحة</span>
+        <span>🌟 الختمة</span>
+      </div>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="prog-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Streak -->
+    <div class="card">
+      <div class="card-title">🔥 سلسلة الثبات</div>
+      <div class="streak-row">
+        <div class="streak-box fire">
+          <div class="streak-num" id="streak-cur">0</div>
+          <div class="streak-lbl">🔥 متتالي</div>
+        </div>
+        <div class="streak-box total">
+          <div class="streak-num" id="streak-total">0</div>
+          <div class="streak-lbl">📅 إجمالي</div>
+        </div>
+        <div class="streak-box best">
+          <div class="streak-num" id="streak-best">0</div>
+          <div class="streak-lbl">🏆 الأفضل</div>
+        </div>
+      </div>
+      <button class="btn btn-rose" style="width:100%;margin-top:12px;" onclick="markToday()">
+        ✅ سجّلي حفظ اليوم
+      </button>
+    </div>
+
+    <!-- Quick Reminders -->
+    <div class="card">
+      <div class="card-title">🔔 تذكيراتي</div>
+      <div id="quick-reminders"></div>
+      <button class="add-reminder-btn" onclick="showPage('page-reminders')">+ إضافة تذكير جديد</button>
+    </div>
+
+    <!-- Today's Challenge -->
+    <div class="card">
+      <div class="card-title">🎯 تحدي اليوم</div>
+      <div id="daily-challenge-home"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: PLAN ===== -->
+<div class="page" id="page-plan">
+  <div style="background:linear-gradient(135deg,#2d1b2e,#6b3560);padding:40px 20px 24px;text-align:center;">
+    <h2 style="font-family:'Amiri',serif;color:#fff;font-size:1.6rem;">📅 خطة الحفظ التفصيلية</h2>
+    <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:6px;">121 أسبوع من النور 🌸</p>
+  </div>
+  <div class="container">
+    <div class="card" style="margin-top:16px;">
+      <div class="tabs-wrap" id="plan-tabs"></div>
+      <div id="plan-months"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: STATS ===== -->
+<div class="page" id="page-stats">
+  <div style="background:linear-gradient(135deg,#2d1b2e,#6b3560);padding:40px 20px 24px;text-align:center;">
+    <h2 style="font-family:'Amiri',serif;color:#fff;font-size:1.6rem;">📊 إحصائياتي</h2>
+    <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:6px;">تقارير تفصيلية لرحلتك 💕</p>
+  </div>
+  <div class="container">
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">📈 ملخص الأداء</div>
+      <div class="stats-grid">
+        <div class="stat-card s1"><div class="stat-val" id="st-pages">0</div><div class="stat-lbl">صفحة محفوظة</div></div>
+        <div class="stat-card s2"><div class="stat-val" id="st-weeks">0</div><div class="stat-lbl">أسبوع مكتمل</div></div>
+        <div class="stat-card s3"><div class="stat-val" id="st-streak">0</div><div class="stat-lbl">أيام متتالية</div></div>
+        <div class="stat-card s4"><div class="stat-val" id="st-pct">0%</div><div class="stat-lbl">من القرآن</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📅 نشاط الأسبوع</div>
+      <div class="chart-bar-wrap">
+        <div class="chart-bars" id="week-chart"></div>
+      </div>
+      <div class="weekly-summary">
+        <div class="ws-icon">📊</div>
+        <div class="ws-text">
+          <strong id="ws-title">أداء هذا الأسبوع</strong>
+          <span id="ws-sub">سجّلي أيام حفظك لترى إحصائياتك</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏅 الإنجازات</div>
+      <div id="achievements-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 تقرير شهري</div>
+      <div id="monthly-report"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: CHALLENGES ===== -->
+<div class="page" id="page-challenges">
+  <div style="background:linear-gradient(135deg,#2d1b2e,#6b3560);padding:40px 20px 24px;text-align:center;">
+    <h2 style="font-family:'Amiri',serif;color:#fff;font-size:1.6rem;">🎯 التحديات والأهداف</h2>
+    <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:6px;">حفّزي نفسك بتحديات أسبوعية 💪</p>
+  </div>
+  <div class="container">
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">⚡ التحديات النشطة</div>
+      <div class="challenge-list" id="challenges-list"></div>
+      <button class="new-challenge-btn" onclick="generateNewChallenge()">✨ تحدي جديد</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏆 التحديات المكتملة</div>
+      <div id="done-challenges"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: CERTIFICATE ===== -->
+<div class="page" id="page-cert">
+  <div style="background:linear-gradient(135deg,#2d1b2e,#6b3560);padding:40px 20px 24px;text-align:center;">
+    <h2 style="font-family:'Amiri',serif;color:#fff;font-size:1.6rem;">🏆 شهادة الإتمام</h2>
+    <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:6px;">شهادتك بإتمام حفظ القرآن الكريم 🌸</p>
+  </div>
+  <div class="container">
+    <div class="card" style="margin-top:16px;">
+
+      <div class="name-setup" id="name-setup">
+        <p>✏️ أدخلي اسمك لتظهر في الشهادة</p>
+        <div style="display:flex;gap:8px;">
+          <input type="text" class="form-input" id="cert-name-input" placeholder="اسمك الكريم...">
+          <button class="btn btn-rose" onclick="saveName()">حفظ</button>
+        </div>
+      </div>
+
+      <div class="cert-progress-info">
+        <div class="cert-percent" id="cert-pct-display">0%</div>
+        <div class="cert-msg" id="cert-msg">واصلي رحلتك لتتمكني من تحميل الشهادة عند إتمام الحفظ 💕</div>
+        <div style="margin-top:10px;">
+          <div class="progress-bar-outer"><div class="progress-bar-inner" id="cert-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div id="certificate">
+        <div class="cert-content">
+          <div class="cert-ornament">✦ ❁ ✦ ❁ ✦</div>
+          <div class="cert-title-ar">بِسْمِ اللهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="cert-main-title">شهادة إتمام حفظ القرآن الكريم</div>
+          <div class="cert-subtitle">يُشهد بأن الأخت الكريمة</div>
+          <div class="cert-name-box" id="cert-name-display">اسمك هنا</div>
+          <div class="cert-subtitle">قد أتمّت بحمد الله حفظ القرآن الكريم كاملًا<br>في رحلة مباركة استمرت سنتين وأربعة أشهر</div>
+          <div class="cert-verse">﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ ﴾</div>
+          <div class="cert-seal">🏆</div>
+          <div class="cert-footer">
+            <span>📅 <span id="cert-date">---</span></span>
+            <span>📖 604 صفحة مباركة</span>
+            <span>⭐ حافظة القرآن</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-actions">
+        <button class="btn btn-gold" style="flex:1;" onclick="downloadCert()" id="cert-dl-btn">📥 تحميل الشهادة</button>
+        <button class="btn btn-outline" style="flex:1;" onclick="shareCert()">📤 مشاركة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: REMINDERS ===== -->
+<div class="page" id="page-reminders">
+  <div style="background:linear-gradient(135deg,#2d1b2e,#6b3560);padding:40px 20px 24px;text-align:center;">
+    <h2 style="font-family:'Amiri',serif;color:#fff;font-size:1.6rem;">🔔 التذكيرات</h2>
+    <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;margin-top:6px;">لا تنسي ورد الحفظ اليومي 💕</p>
+  </div>
+  <div class="container">
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title">⏰ تذكيراتي</div>
+      <div class="reminder-list" id="reminders-full"></div>
+      <button class="add-reminder-btn" onclick="showAddReminder()">+ إضافة تذكير جديد</button>
+    </div>
+    <div class="card">
+      <div class="card-title">💡 نصيحة</div>
+      <div style="background:var(--rose-pale);border-radius:14px;padding:16px;border:1px solid rgba(200,116,138,0.15);">
+        <p style="font-size:0.85rem;color:var(--text-mid);line-height:1.7;">
+          🌅 أفضل أوقات الحفظ: بعد الفجر مباشرة<br>
+          📿 المراجعة: بعد المغرب أو قبل النوم<br>
+          ✨ الاستمرار أهم من الكمية — حتى 10 دقائق يوميًا تصنع الفرق
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showPage('page-home')" id="nav-home">
+    <span class="nav-icon">🏠</span><span class="nav-label">الرئيسية</span>
+  </button>
+  <button class="nav-item" onclick="showPage('page-plan')" id="nav-plan">
+    <span class="nav-icon">📅</span><span class="nav-label">الخطة</span>
+  </button>
+  <button class="nav-item" onclick="showPage('page-stats')" id="nav-stats">
+    <span class="nav-icon">📊</span><span class="nav-label">إحصائيات</span>
+  </button>
+  <button class="nav-item" onclick="showPage('page-challenges')" id="nav-challenges">
+    <span class="nav-icon">🎯</span><span class="nav-label">تحديات</span>
+  </button>
+  <button class="nav-item" onclick="showPage('page-cert')" id="nav-cert">
+    <span class="nav-icon">🏆</span><span class="nav-label">شهادة</span>
+  </button>
+  <button class="nav-item" onclick="showPage('page-reminders')" id="nav-reminders">
+    <span class="nav-icon">🔔</span><span class="nav-label">تذكيرات</span>
+  </button>
+</nav>
+
+<script>
+// ===== STATE =====
+const TOTAL = 604;
+let S = JSON.parse(localStorage.getItem('qpro') || '{}');
+S.pages     = S.pages     || 0;
+S.streak    = S.streak    || 0;
+S.bestStreak= S.bestStreak|| 0;
+S.totalDays = S.totalDays || 0;
+S.lastDate  = S.lastDate  || '';
+S.doneDays  = S.doneDays  || {};
+S.doneWeekDays = S.doneWeekDays || {};
+S.reminders = S.reminders || [
+  {id:1, icon:'🌅', title:'حفظ الصباح', time:'07:00', on:true},
+  {id:2, icon:'🌙', title:'مراجعة المساء', time:'21:00', on:true}
+];
+S.challenges= S.challenges|| [];
+S.doneChallenges = S.doneChallenges || [];
+S.name      = S.name      || '';
+S.weekActivity = S.weekActivity || [0,0,0,0,0,0,0];
+
+function save() { localStorage.setItem('qpro', JSON.stringify(S)); }
+
+// ===== NAV =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const map = {'page-home':'nav-home','page-plan':'nav-plan','page-stats':'nav-stats',
+    'page-challenges':'nav-challenges','page-cert':'nav-cert','page-reminders':'nav-reminders'};
+  if (map[id]) document.getElementById(map[id]).classList.add('active');
+  if (id === 'page-stats') renderStats();
+  if (id === 'page-cert') renderCert();
+  if (id === 'page-challenges') renderChallenges();
+  if (id === 'page-reminders') renderReminders();
+  window.scrollTo(0,0);
+}
+
+// ===== PROGRESS =====
+function updateUI() {
+  const p = Math.min(S.pages, TOTAL);
+  const pct = Math.round(p/TOTAL*100);
+  ['c-done','st-pages'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=p; });
+  document.getElementById('c-left').textContent = TOTAL-p;
+  ['c-pct','st-pct'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=pct+'%'; });
+  document.getElementById('c-label').textContent = p+' / '+TOTAL+' صفحة';
+  document.getElementById('prog-bar').style.width = pct+'%';
+  document.getElementById('hero-pages').textContent = '📖 '+p+' / '+TOTAL;
+  document.getElementById('hero-percent').textContent = '✨ '+pct+'%';
+  document.getElementById('hero-streak').textContent = '🔥 '+S.streak+' يوم متتالي';
+  ['streak-cur'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=S.streak; });
+  const stEl=document.getElementById('st-streak'); if(stEl) stEl.textContent=S.streak;
+  document.getElementById('streak-total').textContent = S.totalDays;
+  document.getElementById('streak-best').textContent  = S.bestStreak;
+  const wEl=document.getElementById('st-weeks'); if(wEl) wEl.textContent=Math.floor(p/5);
+  renderQuickReminders();
+  renderDailyChallenge();
+}
+
+function addPage()  { if(S.pages<TOTAL){S.pages++;save();updateUI();toast('📖 أحسنت! صفحة جديدة 🌸');} }
+function removePage(){ if(S.pages>0){S.pages--;save();updateUI();} }
+function setPage()  {
+  const v=prompt('أدخلي عدد الصفحات المحفوظة (0 – 604):');
+  const n=parseInt(v);
+  if(!isNaN(n)&&n>=0&&n<=TOTAL){S.pages=n;save();updateUI();toast('✅ تم التحديث');}
+}
+
+function markToday() {
+  const today = new Date().toISOString().split('T')[0];
+  if (S.lastDate === today) { toast('✅ سبق تسجيل اليوم 💕'); return; }
+  const yesterday = new Date(Date.now()-86400000).toISOString().split('T')[0];
+  S.streak = (S.lastDate === yesterday) ? S.streak+1 : 1;
+  S.bestStreak = Math.max(S.bestStreak, S.streak);
+  S.totalDays++;
+  S.lastDate = today;
+  S.doneDays[today] = true;
+  const dow = new Date().getDay();
+  S.weekActivity[dow] = (S.weekActivity[dow]||0) + 1;
+  save(); updateUI();
+  toast('🔥 سلسلة '+S.streak+' يوم! أحسنتِ 🌸');
+}
+
+// ===== TOAST =====
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ===== REMINDERS =====
+function renderQuickReminders() {
+  const el = document.getElementById('quick-reminders');
+  if (!el) return;
+  const active = S.reminders.filter(r=>r.on).slice(0,2);
+  el.innerHTML = active.length ? active.map(r=>`
+    <div class="reminder-item" style="margin-bottom:8px;">
+      <div class="reminder-icon">${r.icon}</div>
+      <div class="reminder-info">
+        <div class="reminder-title">${r.title}</div>
+        <div class="reminder-time">⏰ ${r.time}</div>
+      </div>
+    </div>
+  `).join('') : '<p style="font-size:0.85rem;color:var(--text-light);text-align:center;padding:10px">لا توجد تذكيرات فعّالة</p>';
+}
+
+function renderReminders() {
+  const el = document.getElementById('reminders-full');
+  if (!el) return;
+  el.innerHTML = S.reminders.map(r => `
+    <div class="reminder-item">
+      <div class="reminder-icon">${r.icon}</div>
+      <div class="reminder-info">
+        <div class="reminder-title">${r.title}</div>
+        <input type="time" class="time-picker" value="${r.time}" onchange="updateReminderTime(${r.id},this.value)">
+      </div>
+      <button class="toggle ${r.on?'on':''}" onclick="toggleReminder(${r.id})"></button>
+      <button onclick="deleteReminder(${r.id})" style="background:none;border:none;font-size:1rem;cursor:pointer;color:var(--text-light);padding:4px;">🗑️</button>
+    </div>
+  `).join('');
+}
+
+function toggleReminder(id) {
+  const r = S.reminders.find(x=>x.id===id);
+  if (r) { r.on=!r.on; save(); renderReminders(); renderQuickReminders(); }
+}
+function updateReminderTime(id,val) {
+  const r=S.reminders.find(x=>x.id===id); if(r){r.time=val;save();toast('✅ تم تحديث التذكير');}
+}
+function deleteReminder(id) {
+  S.reminders=S.reminders.filter(x=>x.id!==id); save(); renderReminders(); renderQuickReminders();
+}
+function showAddReminder() {
+  const icons = ['🌅','🌙','📿','⭐','🌸','📖','🤲','🌙'];
+  const icon = icons[Math.floor(Math.random()*icons.length)];
+  const title = prompt('اسم التذكير:');
+  if (!title) return;
+  const time = prompt('الوقت (مثال: 08:30):') || '08:00';
+  const newId = Math.max(0,...S.reminders.map(r=>r.id))+1;
+  S.reminders.push({id:newId,icon,title,time,on:true});
+  save(); renderReminders(); renderQuickReminders();
+  toast('🔔 تم إضافة التذكير 🌸');
+}
+
+// ===== STATS =====
+function renderStats() {
+  updateUI();
+  // Week chart
+  const chartEl = document.getElementById('week-chart');
+  if (chartEl) {
+    const days=['أح','إث','ثل','أر','خم','جم','سب'];
+    const maxVal = Math.max(1,...S.weekActivity);
+    chartEl.innerHTML = S.weekActivity.map((v,i)=>`
+      <div class="bar-col">
+        <div class="bar" style="height:${Math.max(4,(v/maxVal)*68)}px;opacity:${v>0?1:0.3}"></div>
+        <div class="bar-day">${days[i]}</div>
+      </div>
+    `).join('');
+  }
+  const wsDays = S.weekActivity.filter(v=>v>0).length;
+  const wsEl = document.getElementById('ws-sub');
+  if(wsEl) wsEl.textContent = `حفظتِ ${wsDays} أيام هذا الأسبوع ${wsDays>=5?'🌟 ممتاز!':wsDays>=3?'💪 جيد':wsDays>0?'📖 واصلي':'— ابدئي اليوم 🌸'}`;
+
+  // Achievements
+  const achEl = document.getElementById('achievements-list');
+  const achs = [
+    {icon:'🌱',title:'أول خطوة',desc:'حفظ أول صفحة',done:S.pages>=1},
+    {icon:'📖',title:'جزء مكتمل',desc:'حفظ 20 صفحة',done:S.pages>=20},
+    {icon:'🔥',title:'ثلاثة متتالية',desc:'3 أيام متتالية',done:S.bestStreak>=3},
+    {icon:'⭐',title:'أسبوع ملتزمة',desc:'7 أيام متتالية',done:S.bestStreak>=7},
+    {icon:'🌸',title:'ربع القرآن',desc:'حفظ 151 صفحة',done:S.pages>=151},
+    {icon:'💫',title:'نصف القرآن',desc:'حفظ 302 صفحة',done:S.pages>=302},
+    {icon:'🌟',title:'ثلاثة أرباع',desc:'حفظ 453 صفحة',done:S.pages>=453},
+    {icon:'🏆',title:'حافظة القرآن',desc:'إتمام الحفظ كاملًا',done:S.pages>=604},
+  ];
+  if(achEl) achEl.innerHTML = achs.map(a=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;margin-bottom:8px;background:${a.done?'linear-gradient(135deg,rgba(122,171,138,0.1),#fff)':'#f8f8f8'};border:1.5px solid ${a.done?'var(--green-light)':'#e8e8e8'};">
+      <div style="font-size:1.6rem;${a.done?'':'filter:grayscale(1);opacity:0.4'}">${a.icon}</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:0.9rem;color:${a.done?'var(--text-dark)':'#aaa'}">${a.title}</div>
+        <div style="font-size:0.75rem;color:var(--text-light)">${a.desc}</div>
+      </div>
+      ${a.done?'<div style="background:var(--green);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;">✓</div>':'<div style="width:24px;height:24px;border-radius:50%;border:2px dashed #ddd;"></div>'}
+    </div>
+  `).join('');
+
+  // Monthly report
+  const mrEl = document.getElementById('monthly-report');
+  const pct = Math.round(S.pages/TOTAL*100);
+  const monthsDone = Math.floor(S.pages/20);
+  if(mrEl) mrEl.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:var(--rose-pale);border-radius:12px;padding:14px;text-align:center;border:1px solid rgba(200,116,138,0.15);">
+        <div style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--rose)">${monthsDone}</div>
+        <div style="font-size:0.75rem;color:var(--text-mid)">شهر مكتمل</div>
+      </div>
+      <div style="background:rgba(155,126,184,0.1);border-radius:12px;padding:14px;text-align:center;border:1px solid var(--purple-light);">
+        <div style="font-family:'Amiri',serif;font-size:1.6rem;color:var(--purple)">${28-monthsDone}</div>
+        <div style="font-size:0.75rem;color:var(--text-mid)">شهر متبقي</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;background:linear-gradient(135deg,var(--rose-pale),rgba(212,192,232,0.2));border-radius:12px;padding:14px;border:1px solid rgba(200,116,138,0.12);">
+      <div style="font-size:0.85rem;color:var(--text-mid);line-height:1.7;">
+        📊 نسبة الإنجاز: <strong style="color:var(--rose)">${pct}%</strong><br>
+        📖 الصفحات المحفوظة: <strong>${S.pages}</strong> من 604<br>
+        🔥 أطول سلسلة: <strong>${S.bestStreak}</strong> يوم<br>
+        📅 إجمالي أيام الحفظ: <strong>${S.totalDays}</strong> يوم
+      </div>
+    </div>
+  `;
+}
+
+// ===== CHALLENGES =====
+const CHALLENGE_POOL = [
+  {icon:'📖',title:'حفظ 5 صفحات هذا الأسبوع',goal:5,type:'pages',reward:'⭐ نجمة التميز'},
+  {icon:'🔥',title:'7 أيام متتالية بدون انقطاع',goal:7,type:'streak',reward:'🏅 وسام الثبات'},
+  {icon:'📿',title:'مراجعة يومية لمدة 5 أيام',goal:5,type:'review',reward:'💎 جوهرة المراجعة'},
+  {icon:'🌙',title:'حفظ قبل الفجر 3 مرات',goal:3,type:'fajr',reward:'🌙 نجمة الفجر'},
+  {icon:'✨',title:'إتمام أسبوع كامل من الخطة',goal:1,type:'week',reward:'🎊 إنجاز الأسبوع'},
+  {icon:'🌸',title:'حفظ 10 صفحات هذا الشهر',goal:10,type:'pages',reward:'🌸 وردة الشهر'},
+  {icon:'💪',title:'3 أسابيع بدون تفويت',goal:21,type:'streak',reward:'👑 تاج الاستمرارية'},
+  {icon:'📚',title:'إكمال جزء كامل',goal:20,type:'pages',reward:'📚 حاملة الجزء'},
+];
+
+function renderDailyChallenge() {
+  const el = document.getElementById('daily-challenge-home');
+  if (!el) return;
+  const active = S.challenges.filter(c=>!c.done)[0];
+  if (!active) {
+    el.innerHTML = `<div style="text-align:center;padding:16px;"><div style="font-size:2rem;margin-bottom:8px;">🎯</div><p style="font-size:0.85rem;color:var(--text-mid)">لا يوجد تحدٍّ نشط<br>اذهبي لصفحة التحديات لإضافة واحد 💕</p></div>`;
+    return;
+  }
+  const prog = Math.min(active.progress||0, active.goal);
+  const pct  = Math.round(prog/active.goal*100);
+  el.innerHTML = `
+    <div style="background:var(--rose-pale);border-radius:14px;padding:16px;border:1px solid rgba(200,116,138,0.15);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="font-size:1.5rem">${active.icon}</span>
+        <strong style="font-size:0.9rem;color:var(--text-dark);flex:1">${active.title}</strong>
+        <span class="ch-reward">${active.reward}</span>
+      </div>
+      <div class="ch-progress-bar"><div class="ch-progress-fill" style="width:${pct}%"></div></div>
+      <div style="font-size:0.75rem;color:var(--text-mid);display:flex;justify-content:space-between;">
+        <span>${prog} / ${active.goal}</span><span>${pct}%</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderChallenges() {
+  const el = document.getElementById('challenges-list');
+  const doneEl = document.getElementById('done-challenges');
+  if (!el) return;
+
+  if (S.challenges.filter(c=>!c.done).length === 0) {
+    el.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-light);font-size:0.88rem;">لا توجد تحديات نشطة<br>اضغطي "تحدي جديد" أدناه 🌸</div>`;
+  } else {
+    el.innerHTML = S.challenges.filter(c=>!c.done).map((c,i)=>{
+      const prog = Math.min(c.progress||0, c.goal);
+      const pct  = Math.round(prog/c.goal*100);
+      return `
+        <div class="challenge-card active-c">
+          <div class="ch-header">
+            <span class="ch-icon">${c.icon}</span>
+            <span class="ch-title">${c.title}</span>
+            <span class="ch-badge active-b">جارية</span>
+          </div>
+          <div class="ch-progress-bar"><div class="ch-progress-fill" style="width:${pct}%"></div></div>
+          <div class="ch-meta">
+            <span>${prog} / ${c.goal}</span>
+            <span class="ch-reward">${c.reward}</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn btn-rose" style="flex:1;padding:8px" onclick="progressChallenge(${c.id})">+ تقدم</button>
+            <button class="btn btn-outline" style="padding:8px 12px" onclick="completeChallenge(${c.id})">✅ اكتمل</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if(doneEl) {
+    const done = S.doneChallenges;
+    doneEl.innerHTML = done.length ? done.map(c=>`
+      <div class="challenge-card done-c" style="margin-bottom:10px;">
+        <div class="ch-header">
+          <span class="ch-icon">${c.icon}</span>
+          <span class="ch-title">${c.title}</span>
+          <span class="ch-badge done-b">✅ مكتمل</span>
+        </div>
+        <div class="ch-meta"><span class="ch-reward">${c.reward}</span><span style="font-size:0.72rem;color:var(--text-light)">${c.doneDate||''}</span></div>
+      </div>
+    `).join('') : '<p style="text-align:center;color:var(--text-light);font-size:0.85rem;padding:16px">أتمّي تحديًا لتظهر هنا 💕</p>';
+  }
+}
+
+function generateNewChallenge() {
+  const used = [...S.challenges.map(c=>c.title), ...S.doneChallenges.map(c=>c.title)];
+  const avail = CHALLENGE_POOL.filter(c=>!used.includes(c.title));
+  if (!avail.length) { toast('🏆 أتممتِ جميع التحديات المتاحة!'); return; }
+  const pick = avail[Math.floor(Math.random()*avail.length)];
+  S.challenges.push({...pick, id:Date.now(), progress:0, done:false});
+  save(); renderChallenges(); renderDailyChallenge();
+  toast('🎯 تحدي جديد أُضيف! 💪');
+}
+
+function progressChallenge(id) {
+  const c = S.challenges.find(x=>x.id===id);
+  if (!c) return;
+  c.progress = Math.min((c.progress||0)+1, c.goal);
+  if (c.progress >= c.goal) completeChallenge(id);
+  else { save(); renderChallenges(); renderDailyChallenge(); toast('💪 أحسنت! استمري'); }
+}
+
+function completeChallenge(id) {
+  const idx = S.challenges.findIndex(x=>x.id===id);
+  if (idx===-1) return;
+  const c = S.challenges.splice(idx,1)[0];
+  c.done = true;
+  c.doneDate = new Date().toLocaleDateString('ar-SA');
+  S.doneChallenges.unshift(c);
+  save(); renderChallenges(); renderDailyChallenge();
+  toast('🏆 تهانينا! أتممتِ التحدي 🌸');
+}
+
+// ===== CERTIFICATE =====
+function saveName() {
+  const n = document.getElementById('cert-name-input').value.trim();
+  if (!n) return;
+  S.name = n; save();
+  document.getElementById('cert-name-display').textContent = n;
+  document.getElementById('name-setup').style.display = 'none';
+  toast('✅ تم حفظ الاسم 🌸');
+}
+
+function renderCert() {
+  const pct = Math.round(S.pages/TOTAL*100);
+  const certPct = document.getElementById('cert-pct-display');
+  const certBar = document.getElementById('cert-bar');
+  const certMsg = document.getElementById('cert-msg');
+  const certDate= document.getElementById('cert-date');
+  const dlBtn   = document.getElementById('cert-dl-btn');
+  if(certPct) certPct.textContent = pct+'%';
+  if(certBar) certBar.style.width = pct+'%';
+  if(certDate) certDate.textContent = new Date().toLocaleDateString('ar-SA');
+  if(S.name) {
+    document.getElementById('cert-name-display').textContent = S.name;
+    document.getElementById('name-setup').style.display='none';
+    document.getElementById('cert-name-input').value = S.name;
+  }
+  if(certMsg) {
+    if(S.pages>=TOTAL) { certMsg.textContent='🎊 ما شاء الله! أتممتِ حفظ القرآن الكريم. تهانينا 🌸'; certMsg.style.color='var(--green)'; }
+    else certMsg.textContent='واصلي رحلتك لتتمكني من تحميل الشهادة عند إتمام الحفظ 💕';
+  }
+  if(dlBtn) dlBtn.disabled = S.pages < TOTAL;
+}
+
+function downloadCert() {
+  if (S.pages < TOTAL) { toast('📖 أكملي الحفظ أولًا 💕'); return; }
+  const cert = document.getElementById('certificate');
+  const w = window.open('','_blank');
+  w.document.write('<html><head><meta charset="UTF-8"></head><body style="margin:0;background:#2d1b2e">');
+  w.document.write(cert.outerHTML);
+  w.document.write('<script>setTimeout(()=>window.print(),500)<\/script>');
+  w.document.write('</body></html>');
+  w.document.close();
+}
+
+function shareCert() {
+  if (navigator.share) {
+    navigator.share({title:'شهادة حفظ القرآن 🌸', text:'أتممتُ حفظ القرآن الكريم بحمد الله 🎊', url:location.href});
+  } else { toast('📤 انسخي الرابط وشاركيه 💕'); }
+}
+
+// ===== PLAN =====
+const MOTIVATIONS = [
+  {e:'🌱',t:'بداية رحلتك! كل حرف بنية صادقة سيكون نورًا في قلبك'},
+  {e:'🌸',t:'الاستمرار أجمل هديّة تقدمينها لنفسك 💕'},
+  {e:'🌺',t:'ثلاثة أشهر من الالتزام! دليل على قلب صادق'},
+  {e:'⭐',t:'أربعة أشهر! قلبك يمتلئ بكلام الرحمن شيئًا فشيئًا'},
+  {e:'🌙',t:'خمسة أشهر! الحفظ أصبح جزءًا من روحك'},
+  {e:'📿',t:'ستة أشهر! نصف السنة تمر وأنت تبنين مع الله'},
+  {e:'🕌',t:'سبعة أشهر! الملائكة تفرح لكل آية تحفظينها'},
+  {e:'✨',t:'ثمانية أشهر! كل يوم تقتربين من الله أكثر'},
+  {e:'💚',t:'تسعة أشهر! المداومة علامة من علامات المحبة'},
+  {e:'🌹',t:'عشرة أشهر! الجنة تشتاق لمن حمل القرآن في صدره'},
+  {e:'🏅',t:'أحد عشر شهرًا! قريبة جدًا من إتمام السنة الأولى'},
+  {e:'🎊',t:'سنة كاملة! بارك الله في همتك وثباتك 🌸'},
+  {e:'💫',t:'السنة الثانية تبدأ! لا تتوقفي أبدًا'},
+  {e:'💕',t:'أربعة عشر شهرًا! كم آية أضافت الطمأنينة؟'},
+  {e:'🌟',t:'خمسة عشر شهرًا! نصف الرحلة، ما أجمل هذا الوفاء'},
+  {e:'🌸',t:'ستة عشر شهرًا! البيت الذي يُقرأ فيه القرآن مليء بالبركة'},
+  {e:'🌺',t:'سبعة عشر شهرًا! إرادتك مثال يُحتذى به'},
+  {e:'🎉',t:'ثمانية عشر شهرًا! منتصف السنة الثانية'},
+  {e:'🤍',t:'تسعة عشر شهرًا! الختمة على الأبواب'},
+  {e:'🏆',t:'عشرون شهرًا! قريبة جدًا، استمري وثقي بالله'},
+  {e:'✨',t:'واحد وعشرون شهرًا! آخر محطات الرحلة'},
+  {e:'🌸',t:'اثنان وعشرون شهرًا! الختمة في متناول يدك'},
+  {e:'📖',t:'ثلاثة وعشرون شهرًا! الأيام الأخيرة قبل الختمة'},
+  {e:'🏆',t:'أربعة وعشرون شهرًا! تهانينا حافظة القرآن 🎊'},
+  {e:'🌟',t:'رحلتك اكتملت! بارك الله فيك 🤲'},
+  {e:'💕',t:'ختمة مباركة! أسأل الله أن يجعل القرآن ربيع قلبك'},
+  {e:'📖',t:'ما شاء الله! أنت حافظة لكتاب الله 🌸'},
+  {e:'🤲',t:'بارك الله لك وجعله نورًا يوم القيامة'},
+];
+
+const MONTH_GROUPS=[
+  {l:'1-6', m:[1,2,3,4,5,6]},{l:'7-12',m:[7,8,9,10,11,12]},
+  {l:'13-18',m:[13,14,15,16,17,18]},{l:'19-24',m:[19,20,21,22,23,24]},
+  {l:'25-28',m:[25,26,27,28]}
+];
+
+function buildPlan() {
+  const tabs=document.getElementById('plan-tabs');
+  if(!tabs||tabs.children.length>0) return;
+  MONTH_GROUPS.forEach((g,gi)=>{
+    const btn=document.createElement('button');
+    btn.className='tab-btn'+(gi===0?' active':'');
+    btn.textContent='الأشهر '+g.l;
+    btn.onclick=()=>{
+      document.querySelectorAll('#plan-tabs .tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMonths(g.m);
+    };
+    tabs.appendChild(btn);
+  });
+  renderMonths([1,2,3,4,5,6]);
+}
+
+function renderMonths(months) {
+  const d=document.getElementById('plan-months');
+  if(!d) return; d.innerHTML='';
+  months.forEach(m=>d.appendChild(buildMonthCard(m)));
+}
+
+function buildMonthCard(mNum) {
+  const wb=(mNum-1)*4;
+  const ps=wb*5+1, pe=Math.min(wb*5+20,TOTAL);
+  const mot=MOTIVATIONS[Math.min(mNum-1,MOTIVATIONS.length-1)];
+  const div=document.createElement('div');
+  div.style.marginBottom='20px';
+  div.innerHTML=`
+    <div class="month-header">
+      <div><div class="month-title-h">${mot.e} الشهر ${mNum}</div><div class="month-pages-h">📖 الصفحات ${ps}–${pe}</div></div>
+      <div class="motivation-pill">💌 ${mot.t}</div>
+    </div>
+    <div id="wg-m${mNum}"></div>
+  `;
+  setTimeout(()=>{
+    const wg=div.querySelector(`#wg-m${mNum}`); if(!wg) return;
+    for(let w=0;w<4;w++){
+      const wi=wb+w, wps=wi*5+1; if(wps>TOTAL) break;
+      const wpe=Math.min(wps+4,TOTAL);
+      const wc=document.createElement('div'); wc.className='week-card';
+      wc.innerHTML=`<div class="week-header-h"><div class="week-title-h">🌸 الأسبوع ${w+1}</div><div class="week-range-h">ص ${wps}–${wpe}</div></div><div class="dg-${wi}" style="display:grid;grid-template-columns:repeat(7,1fr)"></div>`;
+      const dg=wc.querySelector('.dg-'+wi);
+      [
+        {n:'السبت',e:'📖',c:`ص ${wps}`,t:'n'},
+        {n:'الأحد',e:'📖',c:`ص ${Math.min(wps+1,TOTAL)}`,t:'n'},
+        {n:'الإثنين',e:'📖',c:`ص ${Math.min(wps+2,TOTAL)}`,t:'n'},
+        {n:'الثلاثاء',e:'📖',c:`ص ${Math.min(wps+3,TOTAL)}`,t:'n'},
+        {n:'الأربعاء',e:'📖',c:`ص ${Math.min(wps+4,TOTAL)}`,t:'n'},
+        {n:'الخميس',e:'📿',c:`مراجعة\nص ${wps}–${wpe}`,t:'r'},
+        {n:'الجمعة',e:'🌙',c:wi===0?'مراجعة\nعامة':`مراجعة\nص 1–${wpe}`,t:'r'},
+      ].forEach((dd,di)=>{
+        const key=`w${wi}_d${di}`, done=!!S.doneWeekDays[key];
+        const cell=document.createElement('div');
+        cell.className=`day-cell${dd.t==='r'?' day-review':''}${done?' done-day':''}`;
+        cell.innerHTML=`<div class="day-name-h">${dd.n}</div><div class="day-emoji-h">${dd.e}</div><div class="day-content-h">${dd.c.replace('\n','<br>')}</div>`;
+        cell.onclick=()=>{S.doneWeekDays[key]=!S.doneWeekDays[key];cell.classList.toggle('done-day');save();};
+        dg.appendChild(cell);
+      });
+      wg.appendChild(wc);
+    }
+  },0);
+  return div;
+}
+
+// ===== PWA =====
+function generateIcon(size){
+  const c=document.createElement('canvas'); c.width=c.height=size;
+  const ctx=c.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,size,size);
+  g.addColorStop(0,'#4a2040'); g.addColorStop(1,'#8b4a7a');
+  ctx.fillStyle=g;
+  const r=size*0.18; ctx.beginPath();
+  ctx.moveTo(r,0);ctx.lineTo(size-r,0);ctx.quadraticCurveTo(size,0,size,r);
+  ctx.lineTo(size,size-r);ctx.quadraticCurveTo(size,size,size-r,size);
+  ctx.lineTo(r,size);ctx.quadraticCurveTo(0,size,0,size-r);
+  ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);
+  ctx.closePath();ctx.fill();
+  ctx.font=`${size*0.45}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('📖',size/2,size/2-size*0.04);
+  ctx.font=`bold ${size*0.1}px Tajawal,Arial`;ctx.fillStyle='rgba(255,255,255,0.85)';
+  ctx.fillText('حافظة Pro',size/2,size*0.79);
+  return c.toDataURL('image/png');
+}
+document.getElementById('apple-icon').href=generateIcon(192);
+
+let deferredPrompt=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone=window.matchMedia('(display-mode:standalone)').matches||window.navigator.standalone;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!isStandalone)showAndroidBanner();});
+function showAndroidBanner(){
+  if(document.getElementById('install-banner')) return;
+  const b=document.createElement('div');
+  b.id='install-banner';
+  b.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#2d1b2e,#6b3560);color:#fff;border-radius:18px;padding:12px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(45,27,46,0.4);z-index:1500;width:calc(100% - 28px);max-width:400px;border:1px solid rgba(255,255,255,0.12);animation:slideUp 0.4s ease;';
+  b.innerHTML=`<span style="font-size:1.8rem">📱</span><div style="flex:1"><div style="font-weight:700;font-size:0.88rem">ثبّتي التطبيق 🌸</div><div style="font-size:0.74rem;opacity:0.8">استخدميه بدون متصفح</div></div><button onclick="installPWA()" style="background:linear-gradient(135deg,#c8748a,#e8a0b4);border:none;border-radius:10px;color:#fff;padding:8px 14px;font-family:Tajawal,sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer">تثبيت</button><button onclick="this.closest('#install-banner').remove()" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:1rem;cursor:pointer;padding:4px">✕</button>`;
+  document.body.appendChild(b);
+}
+async function installPWA(){
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  const b=document.getElementById('install-banner'); if(b) b.remove();
+}
+setTimeout(()=>{ if(!isStandalone&&isIOS) showAndroidBanner(); },2500);
+if('serviceWorker' in navigator){
+  const sw=`const C='qpro-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll([location.href])));self.skipWaiting();});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>r)));});`;
+  navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'}))).catch(()=>{});
+}
+
+// ===== INIT =====
+updateUI();
+buildPlan();
+if(S.name) { document.getElementById('cert-name-display').textContent=S.name; document.getElementById('name-setup').style.display='none'; document.getElementById('cert-name-input').value=S.name; }
+if(S.challenges.length===0) generateNewChallenge();
+</script>
+</body>
+</html>
